@@ -1,0 +1,546 @@
+{
+  "subset_metrics": {
+    "all_observed": {
+      "accuracy": 0.9696356058120728,
+      "dropped": [],
+      "recon_rmse": {}
+    },
+    "missing_camera": {
+      "accuracy": 0.9615384340286255,
+      "dropped": [
+        "camera"
+      ],
+      "recon_rmse": {
+        "camera": 0.7629122138023376,
+        "camera_phys": 0.18991471827030182
+      }
+    },
+    "missing_audio": {
+      "accuracy": 0.9615384340286255,
+      "dropped": [
+        "audio"
+      ],
+      "recon_rmse": {
+        "audio": 0.7275957465171814,
+        "audio_phys": 123.1291275024414
+      }
+    },
+    "missing_vibration": {
+      "accuracy": 0.9696356058120728,
+      "dropped": [
+        "vibration"
+      ],
+      "recon_rmse": {
+        "vibration": 0.6669785380363464,
+        "vibration_phys": 9.557344436645508
+      }
+    },
+    "missing_temperature": {
+      "accuracy": 0.9716598987579346,
+      "dropped": [
+        "temperature"
+      ],
+      "recon_rmse": {
+        "temperature": 0.2867455780506134,
+        "temperature_phys": 2.5789682865142822
+      }
+    },
+    "missing_camera_audio": {
+      "accuracy": 0.9210526347160339,
+      "dropped": [
+        "camera",
+        "audio"
+      ],
+      "recon_rmse": {
+        "camera": 0.7731038928031921,
+        "camera_phys": 0.19300632178783417,
+        "audio": 0.7383705377578735,
+        "audio_phys": 125.01451873779297
+      }
+    },
+    "missing_camera_vibration": {
+      "accuracy": 0.9372469782829285,
+      "dropped": [
+        "camera",
+        "vibration"
+      ],
+      "recon_rmse": {
+        "camera": 0.778696596622467,
+        "camera_phys": 0.19436101615428925,
+        "vibration": 0.6866341233253479,
+        "vibration_phys": 9.882020950317383
+      }
+    },
+    "missing_camera_temperature": {
+      "accuracy": 0.9655870199203491,
+      "dropped": [
+        "camera",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "camera": 0.7623919248580933,
+        "camera_phys": 0.18972329795360565,
+        "temperature": 0.306918740272522,
+        "temperature_phys": 2.760404348373413
+      }
+    },
+    "missing_audio_vibration": {
+      "accuracy": 0.9048582911491394,
+      "dropped": [
+        "audio",
+        "vibration"
+      ],
+      "recon_rmse": {
+        "audio": 0.7647424340248108,
+        "audio_phys": 128.86245727539062,
+        "vibration": 0.7314231991767883,
+        "vibration_phys": 9.666540145874023
+      }
+    },
+    "missing_audio_temperature": {
+      "accuracy": 0.9615384340286255,
+      "dropped": [
+        "audio",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "audio": 0.7271255850791931,
+        "audio_phys": 123.11412048339844,
+        "temperature": 0.30085402727127075,
+        "temperature_phys": 2.7058584690093994
+      }
+    },
+    "missing_vibration_temperature": {
+      "accuracy": 0.9716598987579346,
+      "dropped": [
+        "vibration",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "vibration": 0.6667799353599548,
+        "vibration_phys": 9.557793617248535,
+        "temperature": 0.301646888256073,
+        "temperature_phys": 2.712989568710327
+      }
+    },
+    "only_camera": {
+      "accuracy": 0.8157894611358643,
+      "dropped": [
+        "audio",
+        "vibration",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "audio": 0.7774401903152466,
+        "audio_phys": 131.6385040283203,
+        "vibration": 0.7597317695617676,
+        "vibration_phys": 9.83486270904541,
+        "temperature": 0.5523553490638733,
+        "temperature_phys": 4.967843055725098
+      }
+    },
+    "only_audio": {
+      "accuracy": 0.9251012206077576,
+      "dropped": [
+        "camera",
+        "vibration",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "camera": 0.7796053886413574,
+        "camera_phys": 0.19452950358390808,
+        "vibration": 0.6881234049797058,
+        "vibration_phys": 9.904516220092773,
+        "temperature": 0.34637731313705444,
+        "temperature_phys": 3.1152915954589844
+      }
+    },
+    "only_vibration": {
+      "accuracy": 0.9271255135536194,
+      "dropped": [
+        "camera",
+        "audio",
+        "temperature"
+      ],
+      "recon_rmse": {
+        "camera": 0.7726121544837952,
+        "camera_phys": 0.19278274476528168,
+        "audio": 0.7385744452476501,
+        "audio_phys": 125.10595703125,
+        "temperature": 0.34861519932746887,
+        "temperature_phys": 3.135418653488159
+      }
+    },
+    "only_temperature": {
+      "accuracy": 0.6680161952972412,
+      "dropped": [
+        "camera",
+        "audio",
+        "vibration"
+      ],
+      "recon_rmse": {
+        "camera": 0.9118495583534241,
+        "camera_phys": 0.23638735711574554,
+        "audio": 0.8368030190467834,
+        "audio_phys": 140.08245849609375,
+        "vibration": 0.7863740921020508,
+        "vibration_phys": 11.273064613342285
+      }
+    }
+  },
+  "baselines_under_failures": {
+    "zero_fill_rf": {
+      "accuracy": 0.79
+    },
+    "mean_fill_rf": {
+      "accuracy": 0.8025
+    },
+    "last_value_hold_rf": {
+      "accuracy": 0.795
+    },
+    "sensefusion": {
+      "accuracy": 0.9449152542372882,
+      "mean_step_latency_ms": 7.793774087498975
+    }
+  },
+  "ablations": {
+    "full_sensefusion": {
+      "all_observed_acc": 0.9696356058120728,
+      "single_missing_avg_acc": 0.9660930931568146,
+      "double_missing_avg_acc": 0.9436572094758352,
+      "camera_recon_rmse_sigma": 0.7629122138023376,
+      "audio_recon_rmse_sigma": 0.7275957465171814,
+      "vibration_recon_rmse_sigma": 0.6669785380363464
+    },
+    "no_modality_dropout": {
+      "all_observed_acc": 0.9858299493789673,
+      "single_missing_avg_acc": 0.943825900554657,
+      "double_missing_avg_acc": 0.7982456187407175,
+      "camera_recon_rmse_sigma": 1.0586671829223633,
+      "audio_recon_rmse_sigma": 0.9807039499282837,
+      "vibration_recon_rmse_sigma": 1.023029088973999
+    },
+    "no_reliability_weighting": {
+      "all_observed_acc": 0.9554656147956848,
+      "single_missing_avg_acc": 0.9534413069486618,
+      "double_missing_avg_acc": 0.9264507492383321,
+      "camera_recon_rmse_sigma": 0.773991584777832,
+      "audio_recon_rmse_sigma": 0.7368622422218323,
+      "vibration_recon_rmse_sigma": 0.6767093539237976
+    },
+    "no_temporal_gru": {
+      "all_observed_acc": 0.9271255135536194,
+      "single_missing_avg_acc": 0.898785412311554,
+      "double_missing_avg_acc": 0.8329959511756897,
+      "camera_recon_rmse_sigma": 0.7882575392723083,
+      "audio_recon_rmse_sigma": 0.7436952590942383,
+      "vibration_recon_rmse_sigma": 0.6897792220115662
+    }
+  },
+  "calibration": {
+    "nominal": 0.95,
+    "pre_calibration_empirical": 0.9735576923076923,
+    "post_calibration_empirical": 0.95,
+    "temperature": 0.784246624136706,
+    "per_modality": {
+      "camera": 0.928125,
+      "audio": 0.95625,
+      "vibration": 0.953125,
+      "temperature": 1.0
+    }
+  },
+  "detection": {
+    "false_alarm_rate": 0.00175,
+    "detection_latency_steps": {
+      "dropout": 0,
+      "flatline": 6,
+      "noise_flood": 0,
+      "drift": 41,
+      "stuck": 0
+    }
+  },
+  "training_extra": {
+    "temperature": 0.8095129983020991,
+    "coverage_report": {
+      "nominal": 0.95,
+      "pre_calibration_empirical": 0.9725961538461538,
+      "post_calibration_empirical": 0.95,
+      "temperature": 0.8095129983020991,
+      "per_modality": {
+        "camera": 0.925,
+        "audio": 0.9578125,
+        "vibration": 0.95625,
+        "temperature": 0.99375
+      }
+    },
+    "history": {
+      "train_loss": [
+        1.892193113191197,
+        1.398091532800637,
+        1.1139158591383957,
+        0.9131034564828442,
+        0.8281783119207718,
+        0.7985367450535557,
+        0.7881379086450764,
+        0.7385834001928857,
+        0.7377427477216449,
+        0.7329478970103263,
+        0.7111331436475437,
+        0.7121409164229112,
+        0.6969643419939154,
+        0.6967126897488578,
+        0.6823373248807486,
+        0.7067056363420476,
+        0.6714253133254401,
+        0.6738260754451669,
+        0.6589886438324475,
+        0.6696907961420373,
+        0.6595554039335617,
+        0.669696718723389,
+        0.6460470296753884,
+        0.646291675893649
+      ],
+      "train_acc": [
+        0.45971247074557003,
+        0.7011033099297894,
+        0.8301571380809094,
+        0.8779672350384486,
+        0.8976930792377131,
+        0.9013707790036777,
+        0.9030424607154798,
+        0.9124038783015714,
+        0.9130725509862923,
+        0.9117352056168505,
+        0.9187562688064193,
+        0.916081578067536,
+        0.9194249414911401,
+        0.9261116683383483,
+        0.9251086593112672,
+        0.9207622868605817,
+        0.9311267134737546,
+        0.9214309595453025,
+        0.9281176863925109,
+        0.9297893681043129,
+        0.9281176863925109,
+        0.9247743229689067,
+        0.9294550317619525,
+        0.9297893681043129
+      ],
+      "val_acc": [
+        0.5791245698928833,
+        0.9040403962135315,
+        0.9612794518470764,
+        0.9494949579238892,
+        0.9579124450683594,
+        0.9612794518470764,
+        0.9612794518470764,
+        0.9629629850387573,
+        0.9646464586257935,
+        0.9612794518470764,
+        0.9696969985961914,
+        0.9663299918174744,
+        0.9713804721832275,
+        0.9663299918174744,
+        0.9713804721832275,
+        0.9713804721832275,
+        0.9696969985961914,
+        0.9713804721832275,
+        0.9713804721832275,
+        0.9730639457702637,
+        0.9730639457702637,
+        0.9713804721832275,
+        0.9713804721832275,
+        0.9713804721832275
+      ]
+    },
+    "subset_metrics": {
+      "all_observed": {
+        "accuracy": 0.9713804721832275,
+        "dropped": [],
+        "recon_rmse": {}
+      },
+      "missing_camera": {
+        "accuracy": 0.9646464586257935,
+        "dropped": [
+          "camera"
+        ],
+        "recon_rmse": {
+          "camera": 0.765612006187439,
+          "camera_phys": 0.19085411727428436
+        }
+      },
+      "missing_audio": {
+        "accuracy": 0.9663299918174744,
+        "dropped": [
+          "audio"
+        ],
+        "recon_rmse": {
+          "audio": 0.7262184619903564,
+          "audio_phys": 123.40482330322266
+        }
+      },
+      "missing_vibration": {
+        "accuracy": 0.9696969985961914,
+        "dropped": [
+          "vibration"
+        ],
+        "recon_rmse": {
+          "vibration": 0.6716750264167786,
+          "vibration_phys": 9.710846900939941
+        }
+      },
+      "missing_temperature": {
+        "accuracy": 0.9730639457702637,
+        "dropped": [
+          "temperature"
+        ],
+        "recon_rmse": {
+          "temperature": 0.2935712933540344,
+          "temperature_phys": 2.6403582096099854
+        }
+      },
+      "missing_camera_audio": {
+        "accuracy": 0.9292929172515869,
+        "dropped": [
+          "camera",
+          "audio"
+        ],
+        "recon_rmse": {
+          "camera": 0.7765070199966431,
+          "camera_phys": 0.19440865516662598,
+          "audio": 0.7363675236701965,
+          "audio_phys": 124.9501724243164
+        }
+      },
+      "missing_camera_vibration": {
+        "accuracy": 0.939393937587738,
+        "dropped": [
+          "camera",
+          "vibration"
+        ],
+        "recon_rmse": {
+          "camera": 0.7806199789047241,
+          "camera_phys": 0.19527216255664825,
+          "vibration": 0.6876357197761536,
+          "vibration_phys": 9.984443664550781
+        }
+      },
+      "missing_camera_temperature": {
+        "accuracy": 0.9680134654045105,
+        "dropped": [
+          "camera",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "camera": 0.7651654481887817,
+          "camera_phys": 0.19069227576255798,
+          "temperature": 0.31528615951538086,
+          "temperature_phys": 2.835659980773926
+        }
+      },
+      "missing_audio_vibration": {
+        "accuracy": 0.9006733894348145,
+        "dropped": [
+          "audio",
+          "vibration"
+        ],
+        "recon_rmse": {
+          "audio": 0.7660833597183228,
+          "audio_phys": 128.60183715820312,
+          "vibration": 0.7426031231880188,
+          "vibration_phys": 9.924469947814941
+        }
+      },
+      "missing_audio_temperature": {
+        "accuracy": 0.9663299918174744,
+        "dropped": [
+          "audio",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "audio": 0.7258091568946838,
+          "audio_phys": 123.4039077758789,
+          "temperature": 0.30623766779899597,
+          "temperature_phys": 2.7542788982391357
+        }
+      },
+      "missing_vibration_temperature": {
+        "accuracy": 0.9713804721832275,
+        "dropped": [
+          "vibration",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "vibration": 0.6717853546142578,
+          "vibration_phys": 9.717278480529785,
+          "temperature": 0.3171572685241699,
+          "temperature_phys": 2.8524887561798096
+        }
+      },
+      "only_camera": {
+        "accuracy": 0.8131313323974609,
+        "dropped": [
+          "audio",
+          "vibration",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "audio": 0.7789475321769714,
+          "audio_phys": 131.3975830078125,
+          "vibration": 0.7713828086853027,
+          "vibration_phys": 10.124288558959961,
+          "temperature": 0.564566969871521,
+          "temperature_phys": 5.077672958374023
+        }
+      },
+      "only_audio": {
+        "accuracy": 0.9309764504432678,
+        "dropped": [
+          "camera",
+          "vibration",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "camera": 0.7813653945922852,
+          "camera_phys": 0.19540753960609436,
+          "vibration": 0.6891030073165894,
+          "vibration_phys": 10.008743286132812,
+          "temperature": 0.3609958291053772,
+          "temperature_phys": 3.2467691898345947
+        }
+      },
+      "only_vibration": {
+        "accuracy": 0.932659924030304,
+        "dropped": [
+          "camera",
+          "audio",
+          "temperature"
+        ],
+        "recon_rmse": {
+          "camera": 0.7763190269470215,
+          "camera_phys": 0.19430124759674072,
+          "audio": 0.7366606593132019,
+          "audio_phys": 125.03009033203125,
+          "temperature": 0.35706815123558044,
+          "temperature_phys": 3.21144437789917
+        }
+      },
+      "only_temperature": {
+        "accuracy": 0.6582491397857666,
+        "dropped": [
+          "camera",
+          "audio",
+          "vibration"
+        ],
+        "recon_rmse": {
+          "camera": 0.9188085198402405,
+          "camera_phys": 0.23840931057929993,
+          "audio": 0.8463608026504517,
+          "audio_phys": 141.66073608398438,
+          "vibration": 0.8000065684318542,
+          "vibration_phys": 11.589899063110352
+        }
+      }
+    }
+  }
+}
