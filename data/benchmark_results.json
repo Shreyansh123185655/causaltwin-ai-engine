@@ -1,0 +1,182 @@
+{
+  "protocol": {
+    "train_seeds": [
+      10,
+      11
+    ],
+    "val_seed": 20,
+    "test_seeds": [
+      30,
+      31,
+      32,
+      33,
+      34
+    ]
+  },
+  "summary": {
+    "discovery_f1": {
+      "mean": 0.7686429512516468,
+      "std": 0.04119011484975475
+    },
+    "discovery_shd": {
+      "mean": 5.4,
+      "std": 0.8944271909999159
+    },
+    "decoy_rejected": {
+      "mean": 0.8,
+      "std": 0.4472135954999579
+    },
+    "mae_do_obs_mean": {
+      "mean": 0.34243525838975586,
+      "std": 0.030978082990745396
+    },
+    "mae_do_rf_corr": {
+      "mean": 0.20487872736347415,
+      "std": 0.019997909777639714
+    },
+    "mae_do_no_mask": {
+      "mean": 0.11979487189882729,
+      "std": 0.024130367995384452
+    },
+    "mae_do_no_lags": {
+      "mean": 0.1907450058738005,
+      "std": 0.018324408737590153
+    },
+    "mae_do_full": {
+      "mean": 0.09958281056416061,
+      "std": 0.023190053211874218
+    },
+    "decoy_err_rf": {
+      "mean": 0.19423697966742454,
+      "std": 0.01924398881142903
+    },
+    "decoy_err_no_mask": {
+      "mean": 0.12851480001484442,
+      "std": 0.028349860656821463
+    },
+    "decoy_err_full": {
+      "mean": 0.10877838294986306,
+      "std": 0.026716383813292912
+    },
+    "prevent_rate_corr": {
+      "mean": 0.25,
+      "std": 0.0
+    },
+    "prevent_rate_full": {
+      "mean": 0.9,
+      "std": 0.13693063937629152
+    },
+    "prevent_rate_no_mask": {
+      "mean": 0.8,
+      "std": 0.2091650066335189
+    },
+    "prevent_rate_no_lags": {
+      "mean": 0.4,
+      "std": 0.13693063937629152
+    },
+    "avg_cost_full": {
+      "mean": 64.03,
+      "std": 16.094102180612623
+    },
+    "picp_95": {
+      "mean": 0.9125,
+      "std": 0.03423265984407289
+    }
+  },
+  "ablations": [
+    {
+      "variant": "Full CausalTwin (Graph Mask + Temporal Lags + MC Uncertainty)",
+      "do_mae": {
+        "mean": 0.09958281056416061,
+        "std": 0.023190053211874218
+      },
+      "decoy_err": {
+        "mean": 0.10877838294986306,
+        "std": 0.026716383813292912
+      },
+      "prevention_rate": {
+        "mean": 0.9,
+        "std": 0.13693063937629152
+      },
+      "verdict": "BASELINE (FULL)"
+    },
+    {
+      "variant": "w/o Causal Graph Mask (Dense Lag MLP)",
+      "do_mae": {
+        "mean": 0.11979487189882729,
+        "std": 0.024130367995384452
+      },
+      "decoy_err": {
+        "mean": 0.12851480001484442,
+        "std": 0.028349860656821463
+      },
+      "prevention_rate": {
+        "mean": 0.8,
+        "std": 0.2091650066335189
+      },
+      "verdict": "REVIEW"
+    },
+    {
+      "variant": "w/o Temporal Lag Persistence",
+      "do_mae": {
+        "mean": 0.1907450058738005,
+        "std": 0.018324408737590153
+      },
+      "decoy_err": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "prevention_rate": {
+        "mean": 0.4,
+        "std": 0.13693063937629152
+      },
+      "verdict": "KEEP LAGS"
+    }
+  ],
+  "abstention_curve": [
+    {
+      "coverage": 1.0,
+      "selective_accuracy": 0.6375,
+      "confidence_threshold": 0.5796311050653458
+    },
+    {
+      "coverage": 0.9,
+      "selective_accuracy": 0.6666666666666666,
+      "confidence_threshold": 0.600916411280632
+    },
+    {
+      "coverage": 0.8,
+      "selective_accuracy": 0.703125,
+      "confidence_threshold": 0.6180402016639709
+    },
+    {
+      "coverage": 0.7,
+      "selective_accuracy": 0.7678571428571429,
+      "confidence_threshold": 0.6285747149586677
+    },
+    {
+      "coverage": 0.6,
+      "selective_accuracy": 0.8333333333333334,
+      "confidence_threshold": 0.6652728605270386
+    },
+    {
+      "coverage": 0.5,
+      "selective_accuracy": 0.85,
+      "confidence_threshold": 0.6928888320922851
+    }
+  ],
+  "calibration": {
+    "nominal": 0.95,
+    "pre_calib_val_picp": 1.0,
+    "fitted_temperature": 0.4,
+    "test_5seed_picp": {
+      "mean": 0.9125,
+      "std": 0.03423265984407289
+    }
+  },
+  "latency_budget": {
+    "cor_vs_cause_ms": 0.97,
+    "mc_do_rollout_20x_ms": 12.18,
+    "full_intervention_search_ms": 184.48
+  }
+}

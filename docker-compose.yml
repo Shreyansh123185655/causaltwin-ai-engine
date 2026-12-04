@@ -1,0 +1,11 @@
+services:
+  causaltwin:
+    build: .
+    ports:
+      - "7860:7860"
+    environment:
+      - PORT=7860
+      - DATABASE_URL=sqlite:////app/data/causaltwin.db
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models

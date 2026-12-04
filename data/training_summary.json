@@ -1,0 +1,199 @@
+{
+  "train_seeds": [
+    10,
+    11
+  ],
+  "val_seed": 20,
+  "temperature": 0.4,
+  "pre_calib_picp": 1.0,
+  "post_calib_picp": 0.975,
+  "graph_recovery": {
+    "precision": 0.75,
+    "recall": 0.8181818181818182,
+    "f1": 0.7826086956521738,
+    "shd": 5.0,
+    "tp": 9.0,
+    "fp": 3.0,
+    "fn": 2.0
+  },
+  "discovered_edges": [
+    {
+      "source": "core_temp",
+      "target": "failure_risk",
+      "lag": 1,
+      "weight": 0.7423509359359741,
+      "confidence": 1.0,
+      "ci_low": 0.6761986017227173,
+      "ci_high": 0.7867927551269531,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "bearing_vibration",
+      "target": "failure_risk",
+      "lag": 1,
+      "weight": 0.5717430710792542,
+      "confidence": 1.0,
+      "ci_low": 0.5328494310379028,
+      "ci_high": 0.6348751783370972,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "conveyor_speed",
+      "target": "failure_risk",
+      "lag": 1,
+      "weight": -0.43345287442207336,
+      "confidence": 1.0,
+      "ci_low": -0.4701182544231415,
+      "ci_high": -0.4065830409526825,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "coolant_flow",
+      "target": "failure_risk",
+      "lag": 1,
+      "weight": -0.2294377237558365,
+      "confidence": 1.0,
+      "ci_low": -0.2964922785758972,
+      "ci_high": -0.17585918307304382,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "core_temp",
+      "target": "cabinet_fan_rpm",
+      "lag": 1,
+      "weight": 0.20729286968708038,
+      "confidence": 1.0,
+      "ci_low": 0.1751100867986679,
+      "ci_high": 0.2526903748512268,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "coolant_flow",
+      "target": "core_temp",
+      "lag": 1,
+      "weight": -0.20037804543972015,
+      "confidence": 1.0,
+      "ci_low": -0.20715050399303436,
+      "ci_high": -0.19477684795856476,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "conveyor_speed",
+      "target": "motor_current",
+      "lag": 1,
+      "weight": 0.18103699386119843,
+      "confidence": 1.0,
+      "ci_low": 0.1669624298810959,
+      "ci_high": 0.19309866428375244,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "ambient_load",
+      "target": "motor_current",
+      "lag": 1,
+      "weight": 0.13840019702911377,
+      "confidence": 1.0,
+      "ci_low": 0.12956349551677704,
+      "ci_high": 0.14544105529785156,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "motor_current",
+      "target": "core_temp",
+      "lag": 1,
+      "weight": 0.11760725826025009,
+      "confidence": 1.0,
+      "ci_low": 0.11409658193588257,
+      "ci_high": 0.12241632491350174,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "lubrication_rate",
+      "target": "bearing_vibration",
+      "lag": 1,
+      "weight": -0.09612540900707245,
+      "confidence": 1.0,
+      "ci_low": -0.10523558408021927,
+      "ci_high": -0.08758556097745895,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "ambient_load",
+      "target": "failure_risk",
+      "lag": 1,
+      "weight": 0.08313599973917007,
+      "confidence": 0.7142857142857143,
+      "ci_low": 0.015261678025126457,
+      "ci_high": 0.13048166036605835,
+      "edge_type": "CAUSAL"
+    },
+    {
+      "source": "ambient_load",
+      "target": "cabinet_fan_rpm",
+      "lag": 1,
+      "weight": 0.06519099324941635,
+      "confidence": 1.0,
+      "ci_low": 0.04986986517906189,
+      "ci_high": 0.08863257616758347,
+      "edge_type": "CAUSAL"
+    }
+  ],
+  "cor_vs_cause": [
+    {
+      "variable": "coolant_flow",
+      "obs_correlation": -0.42799991244326335,
+      "causal_effect_on_risk": -0.8305026292800903,
+      "classification": "ROOT_CAUSE",
+      "explanation": "True causal driver: do(coolant_flow +1\u03c3) reduces failure_risk by -0.83\u03c3 (obs r=-0.43)."
+    },
+    {
+      "variable": "core_temp",
+      "obs_correlation": 0.5891004746930205,
+      "causal_effect_on_risk": 0.7423509359359741,
+      "classification": "MEDIATOR",
+      "explanation": "True causal driver: do(core_temp +1\u03c3) increases failure_risk by +0.74\u03c3 (obs r=+0.59)."
+    },
+    {
+      "variable": "bearing_vibration",
+      "obs_correlation": 0.5074023068117316,
+      "causal_effect_on_risk": 0.5717430710792542,
+      "classification": "MEDIATOR",
+      "explanation": "True causal driver: do(bearing_vibration +1\u03c3) increases failure_risk by +0.57\u03c3 (obs r=+0.51)."
+    },
+    {
+      "variable": "motor_current",
+      "obs_correlation": 0.1860125365182151,
+      "causal_effect_on_risk": 0.35278114676475525,
+      "classification": "MEDIATOR",
+      "explanation": "True causal driver: do(motor_current +1\u03c3) increases failure_risk by +0.35\u03c3 (obs r=+0.19)."
+    },
+    {
+      "variable": "lubrication_rate",
+      "obs_correlation": -0.26196934610116357,
+      "causal_effect_on_risk": -0.3410015404224396,
+      "classification": "ROOT_CAUSE",
+      "explanation": "True causal driver: do(lubrication_rate +1\u03c3) reduces failure_risk by -0.34\u03c3 (obs r=-0.26)."
+    },
+    {
+      "variable": "ambient_load",
+      "obs_correlation": 0.20552250821010928,
+      "causal_effect_on_risk": 0.25999361276626587,
+      "classification": "ROOT_CAUSE",
+      "explanation": "True causal driver: do(ambient_load +1\u03c3) increases failure_risk by +0.26\u03c3 (obs r=+0.21)."
+    },
+    {
+      "variable": "conveyor_speed",
+      "obs_correlation": 0.04009926291123941,
+      "causal_effect_on_risk": -0.20211093127727509,
+      "classification": "ROOT_CAUSE",
+      "explanation": "True causal driver: do(conveyor_speed +1\u03c3) reduces failure_risk by -0.20\u03c3 (obs r=+0.04)."
+    },
+    {
+      "variable": "cabinet_fan_rpm",
+      "obs_correlation": 0.38012586927311337,
+      "causal_effect_on_risk": 0.0,
+      "classification": "DOWNSTREAM_SYMPTOM",
+      "explanation": "CORRELATION TRAP: high obs correlation (r=+0.38) with failure, but ~0 interventional effect (+0.00\u03c3). Changing cabinet_fan_rpm does NOT prevent failure."
+    }
+  ]
+}
