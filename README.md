@@ -1,13 +1,3 @@
----
-title: CausalTwin AI Engine
-emoji: 🧠
-colorFrom: blue
-colorTo: green
-sdk: docker
-app_port: 7860
-pinned: false
----
-
 # CausalTwin — AI That Discovers Why a System Is Failing
 
 > *Most ML models predict **what** might fail, not **why**—confusing downstream symptoms with root causes. **CausalTwin** continuously learns a directed Structural Causal Model (SCM), separates observational correlation from interventional causality (`do(X = x)`), simulates 15-step "what-if" counterfactual trajectories with 95% confidence bands, and recommends the smallest intervention that actually prevents failure.*
