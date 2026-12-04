@@ -218,14 +218,14 @@ def build_causal_graph_figure(
     )
 
     fig.update_layout(
-        title=dict(text="Live Discovered Structural Causal Graph (Lag-1 SCM + Bootstrap)", font=dict(size=14, color="#f8fafc")),
+        title=dict(text="Live Discovered Structural Causal Graph (Lag-1 SCM + Bootstrap)", font=dict(size=14, color="#f8fafc"), x=0.01, y=0.96),
         paper_bgcolor="#0f172a",
         plot_bgcolor="#0b1120",
         xaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-0.7, 5.4]),
         yaxis=dict(showgrid=False, zeroline=False, showticklabels=False, range=[-2.0, 2.9]),
-        height=400,
-        margin=dict(l=15, r=15, t=42, b=15),
-        legend=dict(orientation="h", yanchor="bottom", y=1.01, xanchor="right", x=1, font=dict(color="#fca5a5")),
+        height=415,
+        margin=dict(l=15, r=15, t=48, b=42),
+        legend=dict(orientation="h", yanchor="top", y=-0.03, xanchor="center", x=0.5, font=dict(color="#fca5a5", size=11)),
     )
     return fig
 
@@ -247,13 +247,13 @@ def build_telemetry_chart(history: List[Dict[str, Any]]) -> go.Figure:
         fig.add_trace(go.Scatter(x=steps, y=y, mode="lines", name=label, line=dict(color=col, width=2.3)))
 
     fig.update_layout(
-        title=dict(text="Live Heterogeneous Telemetry Stream", font=dict(size=13, color="#f8fafc")),
+        title=dict(text="Live Heterogeneous Telemetry Stream", font=dict(size=14, color="#f8fafc"), x=0.01, y=0.95),
         paper_bgcolor="#0f172a",
         plot_bgcolor="#0b1120",
         font=dict(color="#cbd5e1", size=11),
-        height=290,
-        margin=dict(l=40, r=15, t=35, b=28),
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        height=320,
+        margin=dict(l=40, r=15, t=44, b=62),
+        legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5, font=dict(size=10)),
         xaxis=dict(gridcolor="#1e293b"),
         yaxis=dict(gridcolor="#1e293b"),
     )
@@ -473,13 +473,15 @@ with tab_whatif:
     fig_cf.add_trace(go.Scatter(x=steps_h, y=base_risk, mode="lines", name="No Intervention (Baseline)", line=dict(color="#ef4444", dash="dash", width=2.5)))
     fig_cf.add_trace(go.Scatter(x=steps_h, y=do_risk, mode="lines", name=f"do({wi_var} {wi_pct:+d}%)", line=dict(color="#10b981", width=3.0)))
     fig_cf.update_layout(
-        title="15-Step Counterfactual Failure Probability Rollout",
+        title=dict(text="Counterfactual Failure Probability Rollout", x=0.01, y=0.95),
         xaxis=dict(title="Future Steps", gridcolor="#1e293b"),
         yaxis=dict(title="Failure Probability (%)", range=[0, 102], gridcolor="#1e293b"),
         paper_bgcolor="#0f172a",
         plot_bgcolor="#0b1120",
         font=dict(color="#e2e8f0"),
-        height=340,
+        height=370,
+        margin=dict(l=45, r=15, t=48, b=62),
+        legend=dict(orientation="h", yanchor="top", y=-0.20, xanchor="center", x=0.5),
     )
     st.plotly_chart(fig_cf, use_container_width=True)
 
